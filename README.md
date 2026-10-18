@@ -50,6 +50,8 @@ FALAAI_API_KEY=fai_xxxxxxxx
 
 ### 3. Transcribe a call (audio -> text)
 
+> No audio file? See **[audio help](https://falaai.action.tec.br/api/audio-help)** for accepted formats and limits.
+
 ```php
 <?php
 require 'vendor/autoload.php';
@@ -103,15 +105,16 @@ $config = (new Configuration())
 $analysis = new AnalysisApi(null, $config);
 
 $transcript = 'Good morning, how can I help? I need to cancel my subscription.';
+$dialog = "Speaker 1: [00:00:00.100 - 00:00:03.100] Good morning, how can I help?\nSpeaker 2: [00:00:03.100 - 00:00:06.200] I need to cancel my subscription.";
 
 // 5 analyses in one call: summary, reason, action, topic, sentiment
 [$diagnostic] = $analysis->createDiagnosticV1AnalyzeDiagnosticPostWithHttpInfo(
     new DiagnosticRequest(['text' => $transcript, 'language' => 'pt-BR', 'duration_seconds' => 81.46])
 );
 
-// Compliance risk score + violations + auditable report
+// Compliance risk score + violations + auditable report (Risk Audit requires a diarized 'dialog', not 'text')
 [$audit] = $analysis->createRiskAuditV1AnalyzeRiskAuditPostWithHttpInfo(
-    new RiskAuditRequest(['text' => $transcript, 'language' => 'pt-BR', 'response_language' => 'pt-BR', 'duration_seconds' => 81.46])
+    new RiskAuditRequest(['dialog' => $dialog, 'language' => 'pt-BR', 'response_language' => 'pt-BR', 'duration_seconds' => 81.46])
 );
 ```
 
@@ -157,6 +160,8 @@ FalaAI is **language-independent** - integrate at **any point** of your pipeline
 
 > These are **integration examples**, not certified native integrations. Any platform can integrate through **REST / cURL** - the standard, language-independent path. Native ingestion connectors are on the roadmap.
 
+**This SDK's language (PHP):** FalaAI is language-independent; this package targets **PHP** backends (your target platform does not need to be built in PHP).
+
 ## BYOT - Bring Your Own Transcription
 
 Already have speech-to-text (Whisper, Deepgram, AssemblyAI, your own)? **Skip Transcription** and send the text straight to **Diagnostic** and/or **Risk Audit**. You only pay for what you use.
@@ -178,7 +183,7 @@ Already have speech-to-text (Whisper, Deepgram, AssemblyAI, your own)? **Skip Tr
 
 ## Examples
 
-Runnable examples in [`examples/`](./examples): `health.php`, `transcribe.php`, `diagnose.php`, `audit.php`, `whatsapp.php`.
+Runnable examples in [`examples/`](https://github.com/ActionTecBr/falaai-api-php/tree/main/examples): `health.php`, `transcribe.php`, `diagnose.php`, `audit.php`, `whatsapp.php`.
 
 ## Authentication
 
@@ -210,7 +215,7 @@ try {
 | Requirement | Version |
 |---|---|
 | PHP | 8.1+ |
-| API | v1.21.54 |
+| API | v1.21.67 |
 
 ## Documentation
 
@@ -223,7 +228,7 @@ try {
 
 ## Versioning
 
-Semantic versioning; the SDK version tracks the API version (`1.21.54`). See [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/ActionTecBr/falaai-api-php/releases).
+Semantic versioning; the SDK version tracks the API version (`1.21.67`). See [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/ActionTecBr/falaai-api-php/releases).
 
 ## Security
 

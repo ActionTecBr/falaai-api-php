@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**conversation_id** | **string** | Conversation identifier in the batch |
+**conversation_id** | **string** | Stable conversation id: yyyymmddhhmm-&lt;first speaker&gt;[-xN for &gt;2 speakers] |
 **first_at** | **string** | Real start (wall-clock, ISO) |
 **last_at** | **string** | Real end (wall-clock, ISO) |
 **duration_seconds** | **float** | (last - first) + last turn duration |

@@ -8,8 +8,6 @@ Name | Type | Description | Notes
 **label** | **string** | Action label |
 **description** | **string** | Action description |
 **priority** | **string** | CRITICO/ALTO/MEDIO/BAIXO |
-**color** | **string** | Color | [optional] [default to '']
-**icon** | **string** | Icon | [optional] [default to '']
 **condition** | **string** | Condition | [optional]
 **reason** | **string** | Reason | [optional] [default to '']
 

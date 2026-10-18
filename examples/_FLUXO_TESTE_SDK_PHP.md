@@ -1,5 +1,5 @@
 # FLUXO DE TESTES DA SDK PHP (Composer `falaai-api`)
-@version 1.2.0 | 12/10/2026 | MANUAL — nao e regenerado pelo exportador de exemplos
+@version 1.3.0 | 2026-10-15 | v1.3.0 (15/10): 3 variantes do WhatsApp (7 exemplos) + HTML de TODO endpoint com html_report + PASSO FINAL (sync sandbox-responses);  MANUAL — nao e regenerado pelo exportador de exemplos
 SDK: `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\` (pacote Composer `actiontecbr/falaai-api`) · Docker: imagem `composer:2` (php + composer juntos)
 Regra de fundo: `.opencode/rules/macro/modulos/falaai-api/sdk-fonte-unica.md` (tests/e2e = MANUAL)
 
@@ -9,10 +9,10 @@ Regra de fundo: `.opencode/rules/macro/modulos/falaai-api/sdk-fonte-unica.md` (t
 | # | Script / Arquivo | Path completo | Papel no fluxo |
 |---|---|---|---|
 | 1 | `run_docker.ps1` v1.0.0 | `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\tests\e2e\run_docker.ps1` | WRAPPER (PowerShell): valida `composer.json` + mp3 → **PASSO 0a** (sync exemplos) → sobe o Docker `composer:2` |
-| 2 | `run_examples.sh` v1.2.0 | `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\tests\e2e\run_examples.sh` | RUNNER (bash, roda DENTRO do container): **limpa logs antigos**, `composer install`, executa os 4 exemplos, grava os logs JSON + `.html` |
+| 2 | `run_examples.sh` v1.2.0 | `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\tests\e2e\run_examples.sh` | RUNNER (bash, roda DENTRO do container): **limpa logs antigos**, `composer install`, executa os 7 exemplos, grava os logs JSON + `.html` |
 | 3 | `_generate_php_examples.mjs` v1.4.0 | `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\examples\_generate_php_examples.mjs` | EXPORTADOR (**PASSO 0a**, roda no HOST): re-exporta os 4 `.php` da FONTE UNICA + **gera o README** (versao/data) |
 | 4 | `sandbox-examples.ts` | `D:\ProjetoFalaAI\FalaAI\FalaAI_landing\lib\sandbox-examples.ts` | FONTE UNICA dos exemplos (8 linguagens x 4 endpoints, tokens `{{...}}`) |
-| 5 | `health.php` · `transcribe.php` · `diagnose.php` · `audit.php` | `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\examples\*.php` | OS 4 EXEMPLOS GERADOS (usam `json_encode` = objeto do SDK PHP serializado) |
+| 5 | `health.php` · `transcribe.php` · `diagnose.php` · `audit.php` | `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\examples\*.php` | os 7 exemplos GERADOS (usam `json_encode` = objeto do SDK PHP serializado) |
 | 6 | `README.md` | `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\examples\README.md` | manual dos exemplos (**GERADO** pelo exportador v1.4.0 — versao/data) |
 | 7 | `demo_callcenter.mp3` | `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\tests\e2e\demo_callcenter.mp3` | audio do teste (1.3 MB) |
 | 8 | `logs\php_<endpoint>_<ts>_tst.json` (+ `.html`) | `D:\ProjetoFalaAI\FalaAI\FalaAI_api\sdks\php\tests\e2e\logs\` | LOGS gerados pelo runner (**limpa os antigos a cada rodada**) |
@@ -21,8 +21,8 @@ Regra de fundo: `.opencode/rules/macro/modulos/falaai-api/sdk-fonte-unica.md` (t
 
 ## Requisitos do dev (inviolaveis)
 - R-A: roda em Docker DA LINGUAGEM (`composer:2`)
-- R-B: roda os 4 exemplos GERADOS (`health/transcribe/diagnose/audit.php`) — nunca reescreve
-- R-C: LOG = request (codigo do exemplo) + response (o objeto do SDK PHP) + `.html` da auditoria
+- R-B: roda os 7 exemplos GERADOS (`health/transcribe/diagnose/audit.php`) — nunca reescreve
+- R-C: LOG = request (codigo do exemplo) + response (o objeto do SDK PHP) + `.html` de todo endpoint com html_report
 - R-D: **sem chave hardcoded** no runner — a chave vem do parâmetro `-ApiKey` (o §1.10 do `COMANDOS_PUBLICACAO.md` injeta). **NUNCA** gravar chave `fai_` em arquivo.
 - R-E: **PASSO 0 antes de tudo** — exemplos sincronizados com a FONTE UNICA
 
@@ -38,7 +38,7 @@ flowchart TD
     F --> G{"stdout = JSON valido?"}
     G -- "sim" --> H["log: logs/php_<endpoint>_<ts>_tst.json<br/>{language, endpoint, generated_at,<br/>request = codigo PHP, response = objeto do SDK}"]
     G -- "nao" --> I["log {response: null, error: stdout}"]
-    H --> J{"endpoint = auditoria?"}
+    H --> J{"tem html_report?"}
     I --> J
     J -- "sim" --> K["unzip html_report (base64+gzip)<br/>grava php_auditoria_<ts>_tst.html"]
     J -- "nao" --> E

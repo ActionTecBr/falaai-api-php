@@ -34,6 +34,7 @@ docs/Model/LocationInner.md
 docs/Model/MessageResponse.md
 docs/Model/Participant.md
 docs/Model/ParticipantDiagnostic.md
+docs/Model/ResponseExtractConversationsV1WhatsappExtractconversationsPost.md
 docs/Model/RiskAuditAnalysisV2.md
 docs/Model/RiskAuditAppliedActionV2.md
 docs/Model/RiskAuditAudioEventModelV2.md
@@ -69,6 +70,13 @@ docs/Model/WebhookListResponse.md
 docs/Model/WhatsappConversation.md
 docs/Model/WhatsappConversationsResponse.md
 docs/Model/WhatsappMeta.md
+docs/Model/WhatsappPreviewItem.md
+docs/Model/WhatsappPreviewItemBreakdown.md
+docs/Model/WhatsappPreviewItemCredits.md
+docs/Model/WhatsappPreviewItemMedia.md
+docs/Model/WhatsappPreviewParams.md
+docs/Model/WhatsappPreviewResponse.md
+docs/Model/WhatsappPreviewWindow.md
 docs/Model/WhatsappSpeaker.md
 docs/Model/WhatsappUsage.md
 git_push.sh
@@ -107,6 +115,7 @@ lib/Model/MessageResponse.php
 lib/Model/ModelInterface.php
 lib/Model/Participant.php
 lib/Model/ParticipantDiagnostic.php
+lib/Model/ResponseExtractConversationsV1WhatsappExtractconversationsPost.php
 lib/Model/RiskAuditAnalysisV2.php
 lib/Model/RiskAuditAppliedActionV2.php
 lib/Model/RiskAuditAudioEventModelV2.php
@@ -142,6 +151,13 @@ lib/Model/WebhookListResponse.php
 lib/Model/WhatsappConversation.php
 lib/Model/WhatsappConversationsResponse.php
 lib/Model/WhatsappMeta.php
+lib/Model/WhatsappPreviewItem.php
+lib/Model/WhatsappPreviewItemBreakdown.php
+lib/Model/WhatsappPreviewItemCredits.php
+lib/Model/WhatsappPreviewItemMedia.php
+lib/Model/WhatsappPreviewParams.php
+lib/Model/WhatsappPreviewResponse.php
+lib/Model/WhatsappPreviewWindow.php
 lib/Model/WhatsappSpeaker.php
 lib/Model/WhatsappUsage.php
 lib/ObjectSerializer.php
@@ -176,6 +192,7 @@ test/Model/LocationInnerTest.php
 test/Model/MessageResponseTest.php
 test/Model/ParticipantDiagnosticTest.php
 test/Model/ParticipantTest.php
+test/Model/ResponseExtractConversationsV1WhatsappExtractconversationsPostTest.php
 test/Model/RiskAuditAnalysisV2Test.php
 test/Model/RiskAuditAppliedActionV2Test.php
 test/Model/RiskAuditAudioEventModelV2Test.php
@@ -211,5 +228,12 @@ test/Model/WebhookListResponseTest.php
 test/Model/WhatsappConversationTest.php
 test/Model/WhatsappConversationsResponseTest.php
 test/Model/WhatsappMetaTest.php
+test/Model/WhatsappPreviewItemBreakdownTest.php
+test/Model/WhatsappPreviewItemCreditsTest.php
+test/Model/WhatsappPreviewItemMediaTest.php
+test/Model/WhatsappPreviewItemTest.php
+test/Model/WhatsappPreviewParamsTest.php
+test/Model/WhatsappPreviewResponseTest.php
+test/Model/WhatsappPreviewWindowTest.php
 test/Model/WhatsappSpeakerTest.php
 test/Model/WhatsappUsageTest.php

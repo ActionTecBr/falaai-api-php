@@ -6,3 +6,6 @@ tests/e2e/run_docker.ps1
 examples/_generate_*.mjs
 *.bak
 .phpunit.result.cache
+
+# Lixeira (deletar/) - NUNCA versionar (v1.27.0)
+deletar/

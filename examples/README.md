@@ -1,9 +1,9 @@
 # sdks/php/examples - exemplos php (canonicos)
 
-@version 1.4.0 | criado: 30/09/2026 12:45 | atualizado: 12/10/2026 17:09
+@version 1.4.0 | criado: 15/10/2026 18:54 | atualizado: 18/10/2026 00:31
 
 ## O que e
-Os 4 exemplos php (php) dos endpoints da API, EXPORTADOS DA LANDING PAGE (fonte unica
+Os 7 exemplos php (.php) - 4 endpoints + 3 variantes do WhatsApp - EXPORTADOS DA LANDING PAGE (fonte unica
 de verdade). Nunca editados a mao.
 
 ## Fonte unica de verdade
@@ -31,18 +31,20 @@ _generate_php_examples.mjs (prefixo _ = ferramenta, nao exemplo)
 ## Relatorio da ultima execucao
 | Data | Modo | Resultado |
 |------|------|-----------|
-| 12/10/2026 17:09 | verificacao (--check) | OK - 5 exemplos php 100% conforme a landing. |
+| 18/10/2026 00:31 | exportacao | OK - 7 exemplos php exportados da landing. |
 
 | Arquivo | Endpoint | Status | Gerado em |
 |---------|----------|--------|-----------|
-| health.php | GET  /v1/health | ok | 12/10/2026 15:18 |
-| transcribe.php | POST /v1/audio/transcriptions | ok | 12/10/2026 15:18 |
-| diagnose.php | POST /v1/analyze/diagnostic | ok | 12/10/2026 15:18 |
-| audit.php | POST /v1/analyze/riskAudit | ok | 12/10/2026 15:18 |
-| whatsapp.php | whatsapp.php | ok | 12/10/2026 15:18 |
+| health.php | GET  /v1/health | exportado (372 chars) | 18/10/2026 00:31 |
+| transcribe.php | POST /v1/audio/transcriptions | exportado (820 chars) | 18/10/2026 00:31 |
+| diagnose.php | POST /v1/analyze/diagnostic | exportado (4502 chars) | 18/10/2026 00:31 |
+| audit.php | POST /v1/analyze/riskAudit | exportado (3312 chars) | 18/10/2026 00:31 |
+| whatsapp_preview.php | POST /v1/whatsapp/extractConversations | exportado (999 chars) | 18/10/2026 00:31 |
+| whatsapp_periodo.php | POST /v1/whatsapp/extractConversations | exportado (992 chars) | 18/10/2026 00:31 |
+| whatsapp_janelas.php | POST /v1/whatsapp/extractConversations | exportado (1090 chars) | 18/10/2026 00:31 |
 
 ## Datas
-- Criacao:     30/09/2026 12:45
-- Atualizacao: 12/10/2026 17:09
+- Criacao:     15/10/2026 18:54
+- Atualizacao: 18/10/2026 00:31
 
 Gerado automaticamente por _generate_php_examples.mjs - NAO edite a mao.

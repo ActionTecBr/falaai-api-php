@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **positive_negative_ratio** | **mixed** | Positive:negative ratio | [optional]
 **global_risk_severity** | **string** | Global risk severity code | [optional]
 **global_risk_severity_label** | **string** | Global risk severity label | [optional]
-**global_risk_severity_color** | **string** | Global risk severity color | [optional]
 **risk_likelihood_avg** | **float** | Risk likelihood avg | [optional]
 **risk_impact_avg** | **float** | Risk impact avg | [optional]
 
