@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**conversation** | **float** | Conversation credit (0,15) |
+**conversation** | **float** | Conversation credit (0.8) |
 **figurinha** | **float** | Figurinha credits of this conversation |
 **gif** | **float** | GIF credits of this conversation |
 **emoji** | **float** | Emoji credits of this conversation |
